@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetPulse — Intelligent Network Intelligence</title>
+  <link rel="icon" type="image/png" href="netpulse.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SPLASH -->
+  <div id="splash-screen">
+    <div class="splash-bg">
+      <div class="splash-orb orb-1"></div>
+      <div class="splash-orb orb-2"></div>
+      <div class="splash-orb orb-3"></div>
+      <svg class="splash-grid-svg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(94,196,176,0.06)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+      </svg>
+    </div>
+    <div class="splash-content">
+      <div class="splash-logomark">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="8" fill="#5ec4b0"/>
+          <circle cx="32" cy="32" r="17" stroke="#5ec4b0" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <circle cx="32" cy="32" r="29" stroke="#5ec4b0" stroke-width="0.8" fill="none" opacity="0.2"/>
+          <line x1="32" y1="2" x2="32" y2="12" stroke="#5ec4b0" stroke-width="2" stroke-linecap="round"/>
+          <line x1="32" y1="52" x2="32" y2="62" stroke="#5ec4b0" stroke-width="2" stroke-linecap="round"/>
+          <line x1="2" y1="32" x2="12" y2="32" stroke="#5ec4b0" stroke-width="2" stroke-linecap="round"/>
+          <line x1="52" y1="32" x2="62" y2="32" stroke="#5ec4b0" stroke-width="2" stroke-linecap="round"/>
+          <line x1="9" y1="9" x2="16" y2="16" stroke="#5ec4b0" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+          <line x1="48" y1="48" x2="55" y2="55" stroke="#5ec4b0" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+          <line x1="55" y1="9" x2="48" y2="16" stroke="#5ec4b0" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+          <line x1="16" y1="48" x2="9" y2="55" stroke="#5ec4b0" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+        </svg>
+      </div>
+      <div class="splash-title-group">
+        <h1 class="splash-title">NetPulse</h1>
+        <p class="splash-tagline">Intelligent Network Intelligence Platform</p>
+      </div>
+      <div class="splash-loader-wrap">
+        <div class="splash-loader-track">
+          <div class="splash-loader-fill" id="splash-fill"></div>
+        </div>
+        <div class="splash-loader-meta">
+          <span class="splash-status" id="splash-status">Initialising systems…</span>
+          <span class="splash-pct" id="splash-pct">0%</span>
+        </div>
+      </div>
+      <div class="splash-meta">
+        <span class="splash-version">v 2.4.1</span>
+        <span class="splash-sep">·</span>
+        <span>AI-Powered</span>
+        <span class="splash-sep">·</span>
+        <span>Real-Time Analytics</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div class="container" id="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <circle cx="11" cy="11" r="3" fill="currentColor"/>
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.5"/>
+              <circle cx="11" cy="11" r="10.4" stroke="currentColor" stroke-width="0.6" fill="none" opacity="0.25"/>
+              <line x1="11" y1="1" x2="11" y2="4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="11" y1="18" x2="11" y2="21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="1" y1="11" x2="4" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="18" y1="11" x2="21" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name">NetPulse</span>
+            <span class="logo-sub">NETWORK INTELLIGENCE</span>
+          </div>
+          <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" title="Collapse sidebar">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+
+        <div class="nav-section-label">NAVIGATION</div>
+        <nav class="nav-menu">
+          <a href="#" class="nav-item active" data-page="dashboard" data-tooltip="Dashboard">
+            <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+            <span class="nav-label">Dashboard</span>
+            <span class="nav-pip"></span>
+          </a>
+          <a href="#" class="nav-item" data-page="traffic" data-tooltip="Traffic Analysis">
+            <span class="nav-icon"><i class="fas fa-exchange-alt"></i></span>
+            <span class="nav-label">Traffic Analysis</span>
+            <span class="nav-pip"></span>
+          </a>
+          <a href="#" class="nav-item" data-page="alerts" data-tooltip="Alerts">
+            <span class="nav-icon"><i class="fas fa-bell"></i></span>
+            <span class="nav-label">Alerts</span>
+            <span class="nav-badge" id="alert-badge" style="display:none">0</span>
+            <span class="nav-pip"></span>
+          </a>
+          <a href="#" class="nav-item" data-page="optimization" data-tooltip="AI Optimization">
+            <span class="nav-icon"><i class="fas fa-brain"></i></span>
+            <span class="nav-label">AI Optimization</span>
+            <span class="nav-pip"></span>
+          </a>
+          <a href="#" class="nav-item" data-page="reports" data-tooltip="Reports">
+            <span class="nav-icon"><i class="fas fa-file-alt"></i></span>
+            <span class="nav-label">Reports</span>
+            <span class="nav-pip"></span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="system-status">
+            <span class="status-dot"></span>
+            <span class="status-text">All systems nominal</span>
+          </div>
+          <div class="sidebar-version">v2.4.1</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <!-- MAIN -->
+    <main class="main-content" id="main-content">
+
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="header-title-group">
+            <div class="breadcrumb" id="breadcrumb">OVERVIEW</div>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
+        </div>
+        <div class="header-actions" id="header-actions">
+          <div class="live-indicator active" id="live-indicator">
+            <span class="live-dot"></span>
+            <span class="live-label">LIVE</span>
+          </div>
+          <div class="last-update-chip">
+            <i class="far fa-clock"></i>
+            <span id="last-update-time">--:--:--</span>
+          </div>
+          <button class="btn-ghost" id="toggle-live-btn" onclick="toggleLiveMode()">
+            <i class="fas fa-pause"></i>
+            <span>Pause</span>
+          </button>
+          <button class="btn-outline" onclick="refreshData()" style="display:none;">
+            <i class="fas fa-sync-alt"></i>
+            <span>Sync</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- PAGES -->
+
+      <!-- DASHBOARD -->
+      <div id="dashboard-page" class="page active">
+        <div class="kpi-grid">
+          <div class="kpi-card" data-accent="teal">
+            <div class="kpi-top">
+              <span class="kpi-label">Avg Latency</span>
+              <div class="kpi-icon-wrap"><i class="fas fa-tachometer-alt"></i></div>
+            </div>
+            <div class="kpi-bottom">
+              <span class="kpi-value" id="kpi-latency">—</span>
+              <span class="kpi-unit">ms</span>
+            </div>
+            <div class="kpi-trend" id="kpi-latency-trend"></div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" id="kpi-latency-bar" style="width:62%"></div></div>
+          </div>
+          <div class="kpi-card" data-accent="amber">
+            <div class="kpi-top">
+              <span class="kpi-label">Avg Bandwidth</span>
+              <div class="kpi-icon-wrap"><i class="fas fa-signal"></i></div>
+            </div>
+            <div class="kpi-bottom">
+              <span class="kpi-value" id="kpi-bandwidth">—</span>
+              <span class="kpi-unit">Mbps</span>
+            </div>
+            <div class="kpi-trend" id="kpi-bandwidth-trend"></div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" id="kpi-bandwidth-bar" style="width:78%"></div></div>
+          </div>
+          <div class="kpi-card" data-accent="rose">
+            <div class="kpi-top">
+              <span class="kpi-label">Packet Loss</span>
+              <div class="kpi-icon-wrap"><i class="fas fa-exclamation-triangle"></i></div>
+            </div>
+            <div class="kpi-bottom">
+              <span class="kpi-value" id="kpi-packet-loss">—</span>
+              <span class="kpi-unit">%</span>
+            </div>
+            <div class="kpi-trend" id="kpi-packetloss-trend"></div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" id="kpi-packetloss-bar" style="width:18%"></div></div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-card wide">
+            <div class="chart-header">
+              <div>
+                <div class="chart-eyebrow">REAL-TIME</div>
+                <h3>Bandwidth Usage</h3>
+              </div>
+              <div class="chart-controls">
+                <div class="chart-legend">
+                  <span class="legend-dot" style="background:var(--accent-teal)"></span>
+                  <span>Mbps</span>
+                </div>
+              </div>
+            </div>
+            <canvas id="bandwidthChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <div class="chart-eyebrow">DISTRIBUTION</div>
+                <h3>Traffic by Node</h3>
+              </div>
+              <button class="chart-sort-btn" onclick="toggleNodeSort()" title="Sort nodes">
+                <i class="fas fa-sort-amount-down"></i>
+              </button>
+            </div>
+            <canvas id="nodeChart"></canvas>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- TRAFFIC -->
+      <div id="traffic-page" class="page">
+        <div class="page-toolbar">
+          <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Search by node, status, timestamp…" oninput="searchTraffic()">
+          </div>
+          <div class="search-samples">
+            <span class="sample-label">Try:</span>
+            <button class="sample-btn" onclick="applySampleSearch('Node-1')">Node-1</button>
+            <button class="sample-btn" onclick="applySampleSearch('Critical')">Critical</button>
+            <button class="sample-btn" onclick="applySampleSearch('Warning')">Warning</button>
+          </div>
+          <div class="filter-group">
+            <select class="filter-select" id="status-filter" onchange="applyFilters()">
+              <option value="">All Status</option>
+              <option value="Normal">Normal</option>
+              <option value="Warning">Warning</option>
+              <option value="Critical">Critical</option>
+            </select>
+            <select class="filter-select" id="node-filter" onchange="applyFilters()">
+              <option value="">All Nodes</option>
+              <option value="Node-1">Node-1</option>
+              <option value="Node-2">Node-2</option>
+              <option value="Node-3">Node-3</option>
+              <option value="Node-4">Node-4</option>
+              <option value="Node-5">Node-5</option>
+            </select>
+          </div>
+          <div class="toolbar-right">
+            <span class="record-count" id="record-count">— records</span>
+            <button class="btn-outline" onclick="exportCSV()"><i class="fas fa-download"></i> Export</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-loading" id="table-loading" style="display:none">
+            <div class="spinner"></div><span>Loading data…</span>
+          </div>
+          <table id="traffic-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-col="timestamp" onclick="sortTable('timestamp')">Timestamp <i class="fas fa-sort sort-icon"></i></th>
+                <th class="sortable" data-col="node" onclick="sortTable('node')">Node <i class="fas fa-sort sort-icon"></i></th>
+                <th class="sortable" data-col="bandwidth" onclick="sortTable('bandwidth')">Bandwidth <i class="fas fa-sort sort-icon"></i></th>
+                <th class="sortable" data-col="latency" onclick="sortTable('latency')">Latency <i class="fas fa-sort sort-icon"></i></th>
+                <th class="sortable" data-col="packet_loss" onclick="sortTable('packet_loss')">Packet Loss <i class="fas fa-sort sort-icon"></i></th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="traffic-tbody"></tbody>
+          </table>
+          <div class="table-empty" id="table-empty" style="display:none">
+            <i class="fas fa-filter"></i>
+            <p>No records match your filter</p>
+            <button class="btn-ghost" onclick="clearAllFilters()">Clear filters</button>
+          </div>
+          <div class="table-footer">
+            <span id="showing-count">Showing 0 records</span>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div id="alerts-page" class="page">
+        <div class="page-toolbar">
+          <div class="filter-group">
+            <button class="severity-filter-btn active" data-sev="all" onclick="filterAlerts('all')">All</button>
+            <button class="severity-filter-btn" data-sev="critical" onclick="filterAlerts('critical')">Critical</button>
+            <button class="severity-filter-btn" data-sev="high" onclick="filterAlerts('high')">High</button>
+            <button class="severity-filter-btn" data-sev="medium" onclick="filterAlerts('medium')">Medium</button>
+            <button class="severity-filter-btn" data-sev="low" onclick="filterAlerts('low')">Low</button>
+          </div>
+          <button class="btn-outline" onclick="loadAlerts()"><i class="fas fa-sync-alt"></i> Refresh</button>
+        </div>
+        <div id="alerts-container"></div>
+      </div>
+
+      <!-- OPTIMIZATION -->
+      <div id="optimization-page" class="page">
+        <div class="optimization-header">
+          <div>
+            <div class="chart-eyebrow">INTELLIGENCE</div>
+            <h2>AI Optimization Engine</h2>
+            <p class="subtitle">Machine learning analysis of network telemetry</p>
+          </div>
+          <button class="btn-primary" onclick="generateOptimizations()">
+            <i class="fas fa-magic"></i> Generate Suggestions
+          </button>
+        </div>
+
+        <div class="ai-stats-strip" id="ai-stats-strip" style="display:none">
+          <div class="ai-stat"><span class="ai-stat-val" id="ai-total">0</span><span class="ai-stat-lbl">Total</span></div>
+          <div class="ai-stat"><span class="ai-stat-val critical-color" id="ai-critical">0</span><span class="ai-stat-lbl">Critical</span></div>
+          <div class="ai-stat"><span class="ai-stat-val high-color" id="ai-high">0</span><span class="ai-stat-lbl">High</span></div>
+          <div class="ai-stat"><span class="ai-stat-val medium-color" id="ai-medium">0</span><span class="ai-stat-lbl">Medium</span></div>
+        </div>
+
+        <div id="optimizations-container"></div>
+      </div>
+
+      <!-- REPORTS -->
+      <div id="reports-page" class="page">
+        <div class="reports-grid">
+          <div class="report-card">
+            <div class="report-icon"><i class="fas fa-file-csv"></i></div>
+            <div class="report-body">
+              <h3>Traffic Report</h3>
+              <p>Export all traffic data as a structured CSV file</p>
+            </div>
+            <button class="btn-primary" onclick="exportCSV()">
+              <i class="fas fa-download"></i> Download CSV
+            </button>
+          </div>
+          <div class="report-card">
+            <div class="report-icon"><i class="fas fa-chart-bar"></i></div>
+            <div class="report-body">
+              <h3>Performance Summary</h3>
+              <p>Generate a detailed 24-hour performance overview</p>
+            </div>
+            <button class="btn-primary" onclick="generateSummary()">
+              <i class="fas fa-eye"></i> View Summary
+            </button>
+          </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="export-section" id="export-section" style="display:none;">
+          <h3><i class="fas fa-file-export"></i> Export Options</h3>
+          <p>Choose how you'd like to export your performance summary report</p>
+          <div class="export-buttons">
+            <button class="btn-primary" onclick="printSummary()">
+              <i class="fas fa-print"></i> Print Report
+            </button>
+            <button class="btn-outline" onclick="exportPDF()">
+              <i class="fas fa-file-pdf"></i> Export as PDF
+            </button>
+          </div>
+        </div>
+
+        <div id="summary-display" style="display:none;"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- PDF MODAL -->
+  <div class="modal-backdrop" id="pdf-modal" style="display:none">
+    <div class="modal" id="pdf-modal-box">
+      <div class="modal-header">
+        <h3><i class="fas fa-file-pdf"></i> Export PDF Report</h3>
+        <button class="modal-close" onclick="closePDFModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="pdf-preview" id="pdf-content">
+          <!-- filled dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closePDFModal()">Cancel</button>
+        <button class="btn-primary" onclick="downloadPDF()"><i class="fas fa-download"></i> Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NODE DETAIL TOOLTIP -->
+  <div class="node-tooltip" id="node-tooltip" style="display:none"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

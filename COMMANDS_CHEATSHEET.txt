@@ -1,0 +1,181 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    AI NETWORK MONITOR - COMMAND CHEATSHEET                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🚀 QUICK START                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+1. Install Dependencies:
+   cd ml-model
+   pip install -r requirements.txt
+
+2. Train Model:
+   python train.py
+
+3. Start AI Service:
+   python app.py                    (Keep terminal open!)
+
+4. Start XAMPP:
+   - Open XAMPP Control Panel
+   - Start Apache
+   - Start MySQL
+
+5. Open Dashboard:
+   http://localhost/network-monitor/frontend/index.html
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🧪 TESTING                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Test AI Service:
+  curl http://localhost:5000/health
+
+Test Setup:
+  http://localhost/network-monitor/test_setup.php
+
+Test Prediction:
+  curl -X POST http://localhost:5000/predict \
+    -H "Content-Type: application/json" \
+    -d '{"bandwidth": 85, "latency": 75, "packet_loss": 3.5}'
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🗄️ DATABASE                                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Create Database:
+  mysql -u root -p -e "CREATE DATABASE network_monitor;"
+
+Import Schema:
+  mysql -u root -p network_monitor < database/schema.sql
+
+Update Schema:
+  mysql -u root -p network_monitor < database/update_schema.sql
+
+Setup via Web:
+  http://localhost/network-monitor/setup_optimizations.php
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🔄 RESTART                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Restart AI Service:
+  Ctrl+C (stop)
+  python app.py (start)
+
+Restart XAMPP:
+  Stop Apache & MySQL → Wait 5 sec → Start both
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🐛 TROUBLESHOOTING                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Check Port 5000 (AI):
+  Windows: netstat -ano | findstr :5000
+  Linux:   lsof -i :5000
+
+Check Port 80 (Apache):
+  Windows: netstat -ano | findstr :80
+  Linux:   lsof -i :80
+
+Check Port 3306 (MySQL):
+  Windows: netstat -ano | findstr :3306
+  Linux:   lsof -i :3306
+
+Kill Process:
+  Windows: taskkill /PID <PID> /F
+  Linux:   kill -9 $(lsof -t -i:5000)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🛠️ MAINTENANCE                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Retrain Model:
+  cd ml-model
+  python train.py
+
+Clean Old Data (SQL):
+  DELETE FROM traffic_data 
+  WHERE timestamp < DATE_SUB(NOW(), INTERVAL 24 HOUR);
+
+Optimize Database (SQL):
+  OPTIMIZE TABLE traffic_data;
+  OPTIMIZE TABLE alerts;
+  OPTIMIZE TABLE optimizations;
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📦 INSTALLATION                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Python:
+  Windows: https://www.python.org/downloads/
+  Linux:   sudo apt install python3 python3-pip
+  Mac:     brew install python3
+
+XAMPP:
+  Download: https://www.apachefriends.org/
+
+Dependencies:
+  pip install numpy scikit-learn flask flask-cors
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🌐 URLS                                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Dashboard:        http://localhost/network-monitor/frontend/index.html
+Test Setup:       http://localhost/network-monitor/test_setup.php
+Setup DB:         http://localhost/network-monitor/setup_optimizations.php
+AI Health:        http://localhost:5000/health
+phpMyAdmin:       http://localhost/phpmyadmin
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📝 DAILY WORKFLOW                                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Morning:
+  1. cd ml-model && python app.py
+  2. Start XAMPP (Apache + MySQL)
+  3. Open: http://localhost/network-monitor/frontend/index.html
+
+Evening:
+  1. Ctrl+C (stop AI service)
+  2. Stop XAMPP services
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ⚡ ONE-LINERS                                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Full Setup:
+  cd ml-model && pip install -r requirements.txt && python train.py
+
+Quick Test:
+  curl http://localhost:5000/health
+
+Database Reset:
+  mysql -u root -p -e "DROP DATABASE IF EXISTS network_monitor; 
+  CREATE DATABASE network_monitor;" && 
+  mysql -u root -p network_monitor < database/schema.sql
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTATION                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+README.md              - Complete documentation
+RUN_COMMANDS.md        - All commands (detailed)
+AI_SETUP_GUIDE.md      - AI setup guide
+START_HERE.md          - Quick start (5 min)
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  For detailed commands, see: RUN_COMMANDS.md                                 ║
+╚══════════════════════════════════════════════════════════════════════════════╝
